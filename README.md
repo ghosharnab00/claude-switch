@@ -28,9 +28,13 @@ The installer:
 1. Uses your cc-same if you have it. If not, it downloads cc-same 0.1.16 from its GitHub releases, checks the file against a pinned SHA-256, and runs `cc-same install` (background sync that starts at login).
 2. Builds `Claude Switch.app` from source into `~/Applications` and opens it.
 
+If background sync is not on yet, `cc-same` shows what it will do and asks. Type `y` and press Return.
+
 ## Add your second account
 
 Click the icon and choose **Add another account**. Claude reopens signed out. Sign in once. After that, switching is one click.
+
+**Do not use Log out inside Claude.** It ends that sign-in for good, and you would have to add the account again.
 
 Switching and adding restart Claude, so anything still running in it stops. You are asked first.
 
@@ -61,7 +65,7 @@ To stop syncing as well: `cc-same uninstall`. Every account keeps its full copy.
 
 ## Tested on
 
-macOS 27 on Apple silicon, Claude desktop 20.3155.2, cc-same 0.1.15. Intel Macs and a fresh cc-same download have not been tested on real hardware yet. Issues welcome.
+macOS 27 on Apple silicon, Claude desktop 20.3155.2, cc-same 0.1.15. A fresh install, including the real cc-same 0.1.16 download, was run on Apple silicon in a clean home folder. The app builds for Intel (macOS 13 and later) but has not been run on an Intel Mac. Issues welcome.
 
 ## Credits and license
 

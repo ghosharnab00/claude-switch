@@ -62,6 +62,7 @@ func loadAccounts() -> [Account]? {
 final class Switcher: NSObject, NSApplicationDelegate, NSMenuDelegate {
     let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
     var accounts: [Account] = []
+    var answering = true
     var busy = false
 
     func applicationDidFinishLaunching(_ n: Notification) {
@@ -75,7 +76,9 @@ final class Switcher: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 
     func refreshTitle() {
-        accounts = loadAccounts() ?? []
+        let loaded = loadAccounts()
+        answering = loaded != nil
+        accounts = loaded ?? []
         let current = accounts.first(where: { $0.signedIn })
         item.button?.title = busy ? " switching…" : current.map { " " + $0.short } ?? ""
     }
@@ -84,7 +87,7 @@ final class Switcher: NSObject, NSApplicationDelegate, NSMenuDelegate {
         refreshTitle()
         menu.removeAllItems()
         if accounts.isEmpty {
-            menu.addItem(NSMenuItem(title: "cc-same is not answering", action: nil, keyEquivalent: ""))
+            menu.addItem(NSMenuItem(title: answering ? "No account yet: sign in to Claude" : "cc-same is not answering", action: nil, keyEquivalent: ""))
         }
         for (i, a) in accounts.enumerated() {
             let hint = a.signedIn || a.action?.first == "switch" ? "" : "  (sign in once)"

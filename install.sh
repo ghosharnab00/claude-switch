@@ -10,14 +10,13 @@ fail() { echo "Error: $*" >&2; exit 1; }
 
 [ "$(uname -s)" = "Darwin" ] || fail "Claude Switch is for macOS."
 [ -d /Applications/Claude.app ] || echo "Note: /Applications/Claude.app not found. Install the Claude desktop app before switching."
-command -v swiftc >/dev/null 2>&1 || fail "Apple's Command Line Tools are needed. Run: xcode-select --install"
+xcode-select -p >/dev/null 2>&1 || fail "Apple's Command Line Tools are needed. Run: xcode-select --install"
 
 CC_SAME=""
 for c in "$HOME/.local/bin/cc-same" "$HOME/.cargo/bin/cc-same" /opt/homebrew/bin/cc-same /usr/local/bin/cc-same; do
   if [ -x "$c" ]; then CC_SAME="$c"; break; fi
 done
 
-NEW_CC_SAME=""
 if [ -z "$CC_SAME" ]; then
   case "$(uname -m)" in
     arm64)  ARCH="arm64"; SHA="fd80a8f922b134cb75a7ca26eff9dfe8574ac5471499499194282f65d7474cba" ;;
@@ -38,7 +37,6 @@ if [ -z "$CC_SAME" ]; then
   CC_SAME="$HOME/.local/bin/cc-same"
   cp "$BIN" "$CC_SAME"
   chmod 755 "$CC_SAME"
-  NEW_CC_SAME="yes"
 fi
 
 echo "Building Claude Switch..."
@@ -58,13 +56,15 @@ cat > "$APP/Contents/Info.plist" <<'PLIST'
 PLIST
 codesign --force --sign - "$APP"
 
-if [ -n "$NEW_CC_SAME" ]; then
-  echo "Setting up cc-same background sync (it will show what it is about to do)..."
-  "$CC_SAME" install || echo "Sync is not set up yet. Run: $CC_SAME install"
-else
-  echo "Using your existing cc-same at $CC_SAME. To check background sync: $CC_SAME status"
+SYNC_AGENT="$HOME/Library/LaunchAgents/io.github.songkeys.cc-same.plist"
+if [ ! -f "$SYNC_AGENT" ]; then
+  echo "Setting up cc-same background sync. It lists what it will do: type y and press Return to accept."
+  "$CC_SAME" install || true
 fi
 
 pkill -x ClaudeSwitch 2>/dev/null || true
 open "$APP"
 echo "Done. Look for the person icon in your menu bar."
+if [ ! -f "$SYNC_AGENT" ]; then
+  echo "Note: chats are NOT syncing yet. Turn it on with: \"$CC_SAME\" install"
+fi
