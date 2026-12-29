@@ -4,6 +4,11 @@ A menu bar button for moving the Claude desktop app between your accounts, with 
 
 Click the person icon, pick an account. Claude closes and reopens on it.
 
+<p align="center">
+  <img src="assets/menu.png" width="360" alt="The Claude Switch menu in the Mac menu bar, listing two example accounts">
+  <br><em>The addresses shown are examples.</em>
+</p>
+
 **Source and credit:** switching and syncing are done by [**cc-same**](https://github.com/songkeys/cc-same) by Songkeys (MIT). It keeps each account's sign-in, keeps the session lists identical, and restarts Claude on the account you pick. Claude Switch only adds the convenience: a menu bar button and a one-step installer.
 
 > cc-same also ships its own desktop app with one-click switching, plan usage and many more features. If you want all that, use it directly. Claude Switch is for people who only want a tiny button that shows which account they are on, in a few short files they can read.
