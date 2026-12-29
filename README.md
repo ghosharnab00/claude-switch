@@ -55,6 +55,14 @@ Switching and adding restart Claude, so anything still running in it stops. You 
 - **Scheduled tasks run on whichever account is open**, with that account's connectors.
 - cc-same keeps your sign-ins on your Mac so it can switch without asking again.
 
+## FAQ
+
+**Wouldn't `CLAUDE.md` or `AGENTS.md` plus a handoff file do the same thing?**
+
+Partly. Those files carry a summary of your rules and progress, and any account or tool that can read them can use them. Claude Switch, through cc-same, keeps the actual Code chats, so you can reopen one and carry on, and it switches the account without logging out by hand.
+
+They work well together. Continuing a very long chat makes Claude read all of it again, so a fresh chat with a short handoff can be lighter on your usage limit.
+
 ## Uninstall
 
 ```bash
